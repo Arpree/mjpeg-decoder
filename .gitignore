@@ -1,0 +1,25 @@
+# Local simulator/build outputs
+isim/
+isim_local/
+sim_work/
+xilinx_simlibs/
+
+# Simulator and generated setup logs
+compxlib.cfg
+compxlib.log
+compxlib.log.bak
+modelsim.ini
+modelsim.ini.bak
+*.wlf
+*.jou
+*.log
+
+# Microsoft Office temporary lock files
+~$*
+
+# Xilinx transient files
+_impact.cmd
+_impactbatch.log
+xil_*
+*.lso
+*.xrpt
