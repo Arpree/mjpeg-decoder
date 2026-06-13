@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Insights Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Business Intelligence Workspace</p>
+          <h1>Business performance at a glance.</h1>
+          <p class="hero-copy">
+            A compact analytics dashboard for tracking revenue, growth,
+            operations, customer trends, and execution health.
+          </p>
+        </div>
+        <div class="hero-panel">
+          <span class="hero-label">Monthly Growth</span>
+          <strong>18.6%</strong>
+          <p>Compared with the previous 30 days</p>
+        </div>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card">
+          <span>Total Revenue</span>
+          <strong id="activeNodes">$128K</strong>
+          <small>+12% from last month</small>
+        </article>
+        <article class="metric-card">
+          <span>Open Tasks</span>
+          <strong id="criticalAlerts">14</strong>
+          <small>5 due this week</small>
+        </article>
+        <article class="metric-card">
+          <span>Active Users</span>
+          <strong id="trafficVolume">18.4K</strong>
+          <small>Highest engagement on Friday</small>
+        </article>
+        <article class="metric-card">
+          <span>Conversion Rate</span>
+          <strong id="apiLatency">4.8%</strong>
+          <small>Above quarterly benchmark</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel panel-wide">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Revenue Trend</p>
+              <h2>Channel performance</h2>
+            </div>
+            <button id="shuffleData" class="ghost-button">Refresh data</button>
+          </div>
+          <div id="trafficChart" class="bar-chart" aria-label="Traffic chart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">GenAI Copilot</p>
+              <h2>Ask for insights</h2>
+            </div>
+          </div>
+          <form id="insightForm" class="insight-form">
+            <label class="sr-only" for="insightQuestion">Ask a question</label>
+            <textarea
+              id="insightQuestion"
+              name="insightQuestion"
+              rows="5"
+              placeholder="Ask: What should leadership focus on this week?"
+            ></textarea>
+            <button type="submit" class="ghost-button">Generate insight</button>
+          </form>
+          <div id="insightStatus" class="insight-status">Ready for analysis.</div>
+          <article id="insightAnswer" class="insight-answer">
+            Ask a question to generate a business summary, risk scan, or recommendation.
+          </article>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Team Feed</p>
+              <h2>Latest updates</h2>
+            </div>
+          </div>
+          <ul id="incidentList" class="incident-list"></ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Progress</p>
+              <h2>Goal completion</h2>
+            </div>
+          </div>
+          <div id="availabilityRings" class="ring-group"></div>
+        </article>
+
+        <article class="panel panel-wide">
+          <div class="panel-head">
+            <div>
+              <p class="panel-kicker">Execution Snapshot</p>
+              <h2>Department summary</h2>
+            </div>
+          </div>
+          <table class="status-table">
+            <thead>
+              <tr>
+                <th>Team</th>
+                <th>Status</th>
+                <th>Velocity</th>
+                <th>Target</th>
+              </tr>
+            </thead>
+            <tbody id="serviceRows"></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
